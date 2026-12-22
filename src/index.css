@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background:
+    radial-gradient(circle at 85% 20%, #b3122fcc, transparent 45%),
+    radial-gradient(circle at 20% 90%, #8f0f26aa, transparent 45%),
+    linear-gradient(#0b1633, #123524);
+  color: #fff8e7;
+  font-family: Nunito, sans-serif;
+  min-height: 100dvh;
+}
+
+main {
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  position: relative;
+}
+
+header { padding: 16px 12px 0; }
+h1 { font: 400 clamp(2.2rem, 10vw, 3.5rem) 'Great Vibes', cursive; color: #f2d58a; }
+p { font-size: 0.95rem; }
+
+.scene { flex: 1; min-height: 0; touch-action: none; }
+
+button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #f2d58a;
+  border-radius: 22px;
+  background: transparent;
+  color: inherit;
+  font: 700 0.95rem Nunito, sans-serif;
+}
+
+.picker {
+  display: grid;
+  gap: 12px;
+  margin: 0 8px calc(8px + env(safe-area-inset-bottom));
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 24px;
+  -webkit-backdrop-filter: blur(16px) saturate(140%);
+  backdrop-filter: blur(16px) saturate(140%);
+  box-shadow: 0 12px 40px #0006;
+}
+
+/* Fancy topic at the top of the sidebar */
+.side-top {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.side-title {
+  font: 400 1.7rem 'Great Vibes', cursive;
+  color: #f2d58a;
+  line-height: 1;
+  text-shadow: 0 0 14px rgba(242, 213, 138, 0.35);
+}
+
+.side-title::after {
+  content: '✦ ✦ ✦';
+  display: block;
+  margin-top: 4px;
+  font: 700 0.55rem Nunito, sans-serif;
+  letter-spacing: 6px;
+  color: rgba(242, 213, 138, 0.7);
+}
+
+.side-top button {
+  min-height: 38px;
+  padding: 0 14px;
+  font-size: 0.85rem;
+}
+
+.row, .keys { display: grid; gap: 8px; padding: 0; }
+.row { grid-template-columns: repeat(4, 1fr); }
+.row:last-child { grid-template-columns: 1fr 1fr; }
+.keys { grid-template-columns: repeat(4, 1fr); }
+.row button { padding: 0 4px; font-size: 0.85rem; }
+
+button {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  cursor: pointer;
+}
+
+.key { width: 100%; height: 48px; border-radius: 14px; font-size: 1.5rem; }
+button.active { background: #f2d58a; border-color: #f2d58a; color: #0b1633; }
+
+@media (min-width: 800px) {
+  .picker {
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 280px;
+    max-height: calc(100% - 32px);
+    overflow-y: auto;
+    margin: 0;
+    padding: 18px;
+    gap: 16px;
+  }
+  .row { grid-template-columns: 1fr 1fr; }
+  .keys { grid-template-columns: repeat(3, 1fr); }
+  .key { height: 68px; font-size: 1.9rem; }
+  .side-title { font-size: 2rem; }
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ffffff40;
+  border-radius: 12px;
+  background: #0004;
+  color: inherit;
+  font: 16px Nunito, sans-serif;
+  resize: none;
+}
+
+.wish {
+  font-size: 1.15rem;
+  color: #f2d58a;
+  padding: 0 16px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 799px) {
+  .picker { max-height: 52dvh; overflow-y: auto; }
+}
